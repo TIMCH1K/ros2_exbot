@@ -1,0 +1,68 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    ex_controller:
+      type: diff_drive_controller/DiffDriveController
+
+joint_state_broadcaster:
+  ros__parameters:
+    publish_rate: 50.0
+    extra_joints: ['front_stand_joint', 'rear_stand_joint',
+                   'front_caster_joint', 'rear_caster_joint']
+
+ex_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_link_joint"]
+    right_wheel_names: ["right_wheel_link_joint"]
+
+    wheel_separation: 0.25
+    wheel_radius: 0.1
+
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    tf_frame_prefix_enable: false
+    tf_frame_prefix: ""
+
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    pose_covariance_diagonal : [0.001, 0.001, 0.0, 0.0, 0.0, 0.01]
+    twist_covariance_diagonal: [0.001, 0.0, 0.0, 0.0, 0.0, 0.01]
+
+    open_loop: false
+    position_feedback: true
+    enable_odom_tf: true
+
+    cmd_vel_timeout: 10.0
+    publish_limited_velocity: false
+    velocity_rolling_window_size: 10
+
+    linear:
+      x:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 1.0
+        min_velocity: -1.0
+        max_acceleration: 3.0
+        min_acceleration: -3.0
+        max_jerk: 0.0
+        min_jerk: 0.0
+
+    angular:
+      z:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 1.57
+        min_velocity: -1.57
+        max_acceleration: 1.57
+        min_acceleration: -1.57
+        max_jerk: 0.0
+        min_jerk: 0.0

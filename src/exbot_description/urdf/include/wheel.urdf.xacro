@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:macro name="wheel" params="prefix parent *origin wheel_mass wheel_length wheel_radius">
+
+        <!-- wheel -->
+        <joint name="${prefix}_wheel_link_joint" type="continuous">
+            <parent link="${parent}"/>
+            <child link="${prefix}_wheel_link"/>
+            <xacro:insert_block name="origin"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="100" lower="-1" upper="1" velocity="100"/>
+            <dynamics damping="0" friction="0"/>
+        </joint>
+
+        <link name="${prefix}_wheel_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${wheel_length}" radius="${wheel_radius}"/>
+                </geometry>
+            </visual>
+
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${wheel_length}" radius="${wheel_radius}"/>
+                </geometry>
+            </collision>
+            
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="${wheel_mass}"/>
+                <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_length**2) / 12}"	ixy="0.0"	ixz="0.0"
+                        iyy="${wheel_mass * (3 * wheel_radius**2 + wheel_length**2) / 12}"	iyz="0.0"
+                        izz="${wheel_mass * wheel_radius**2 / 2}"/>
+            </inertial>
+        </link>
+
+    </xacro:macro>
+
+</robot>

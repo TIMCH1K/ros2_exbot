@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:macro name="caster" params="prefix parent *origin stand_mass stand_length stand_width stand_height caster_mass caster_length caster_radius">
+
+        <!-- caster -->
+        <joint name="${prefix}_stand_joint" type="continuous">
+            <parent link="${parent}"/>
+            <child link="${prefix}_stand_link"/>
+            <xacro:insert_block name="origin"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="100" velocity="100"/>
+            <dynamics damping="0" friction="0"/>
+        </joint>
+
+        <link name="${prefix}_stand_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <box size="${stand_length} ${stand_width} ${stand_height}"/>
+                </geometry>
+            </visual>
+
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <box size="${stand_length} ${stand_width} ${stand_height}"/>
+                </geometry>
+            </collision>
+
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="${stand_mass}"/>
+                <inertia ixx="${stand_mass * (stand_height**2 + stand_width**2) / 12}" ixy="0.0" ixz="0.0"
+                         iyy="${stand_mass * (stand_height**2 + stand_length**2) / 12}" iyz="0.0"
+                         izz="${stand_mass * (stand_width**2 + stand_length**2) / 12}"/>
+            </inertial>
+        </link>
+
+        <joint name="${prefix}_caster_joint" type="continuous">
+            <parent link="${prefix}_stand_link"/>
+            <child link="${prefix}_caster_link"/>
+            <origin xyz="-${caster_radius} 0 -${stand_height/2 + caster_radius}" rpy="${pi/2} 0 0"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="100" velocity="100"/>
+            <dynamics damping="0" friction="0"/>
+        </joint>
+
+        <link name="${prefix}_caster_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${caster_length}" radius="${caster_radius}"/>
+                </geometry>
+            </visual>
+
+            <collision>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder length="${caster_length}" radius="${caster_radius}"/>
+                </geometry>
+            </collision>
+            
+            <inertial>
+                <origin xyz="0 0 0"/>
+                <mass value="${caster_mass}"/>
+                <inertia ixx="${caster_mass * (3 * caster_radius**2 + caster_length**2) / 12}" ixy="0.0" ixz="0.0"
+                         iyy="${caster_mass * caster_radius**2 / 2}" iyz="0.0"
+                         izz="${caster_mass * (3 * caster_radius**2 + caster_length**2) / 12}"/>
+            </inertial>
+        </link>
+
+    </xacro:macro>
+
+</robot>
